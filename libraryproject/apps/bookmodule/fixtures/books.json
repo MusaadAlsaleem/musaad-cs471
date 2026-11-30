@@ -1,0 +1,152 @@
+[
+  {
+    "model": "bookmodule.book",
+    "pk": 1,
+    "fields": {
+      "title": "Continuous Delivery",
+      "author": "J.Humble and D. Farley",
+      "price": 120.0,
+      "edition": 3
+    }
+  },
+  {
+    "model": "bookmodule.book",
+    "pk": 2,
+    "fields": {
+      "title": "Reversing: Secrets of Reverse Engineering",
+      "author": "E. Eilam",
+      "price": 97.0,
+      "edition": 2
+    }
+  },
+  {
+    "model": "bookmodule.book",
+    "pk": 3,
+    "fields": {
+      "title": "The Hundred-Page Machine Learning Book",
+      "author": "Andriy Burkov",
+      "price": 100.0,
+      "edition": 4
+    }
+  },
+  {
+    "model": "bookmodule.book",
+    "pk": 4,
+    "fields": {
+      "title": "Pride and Prejudice",
+      "author": "Jane Austen",
+      "price": 45.5,
+      "edition": 5
+    }
+  },
+  {
+    "model": "bookmodule.book",
+    "pk": 5,
+    "fields": {
+      "title": "Crime and Punishment",
+      "author": "Fyodor Dostoevsky",
+      "price": 130.0,
+      "edition": 3
+    }
+  },
+  {
+    "model": "bookmodule.book",
+    "pk": 6,
+    "fields": {
+      "title": "War and Peace",
+      "author": "Leo Tolstoy",
+      "price": 150.0,
+      "edition": 2
+    }
+  },
+  {
+    "model": "bookmodule.book",
+    "pk": 7,
+    "fields": {
+      "title": "Sense and Sensibility",
+      "author": "Jane Austen",
+      "price": 60.0,
+      "edition": 1
+    }
+  },
+  {
+    "model": "bookmodule.book",
+    "pk": 8,
+    "fields": {
+      "title": "Algorithms and Data Structures",
+      "author": "Niklaus Wirth",
+      "price": 210.75,
+      "edition": 4
+    }
+  },
+  {
+    "model": "bookmodule.book",
+    "pk": 9,
+    "fields": {
+      "title": "Of Mice and Men",
+      "author": "John Steinbeck",
+      "price": 35.0,
+      "edition": 2
+    }
+  },
+  {
+    "model": "bookmodule.book",
+    "pk": 10,
+    "fields": {
+      "title": "The Old Man and the Sea",
+      "author": "Ernest Hemingway",
+      "price": 40.25,
+      "edition": 6
+    }
+  },
+  {
+    "model": "bookmodule.book",
+    "pk": 11,
+    "fields": {
+      "title": "Clean Code",
+      "author": "Robert C. Martin",
+      "price": 180.0,
+      "edition": 1
+    }
+  },
+  {
+    "model": "bookmodule.book",
+    "pk": 12,
+    "fields": {
+      "title": "Design Patterns",
+      "author": "E. Gamma and R. Helm",
+      "price": 199.99,
+      "edition": 2
+    }
+  },
+  {
+    "model": "bookmodule.book",
+    "pk": 13,
+    "fields": {
+      "title": "Structure and Interpretation of Computer Programs",
+      "author": "H. Abelson and G. Sussman",
+      "price": 115.0,
+      "edition": 2
+    }
+  },
+  {
+    "model": "bookmodule.book",
+    "pk": 14,
+    "fields": {
+      "title": "The Pragmatic Programmer",
+      "author": "A. Hunt and D. Thomas",
+      "price": 95.0,
+      "edition": 2
+    }
+  },
+  {
+    "model": "bookmodule.book",
+    "pk": 15,
+    "fields": {
+      "title": "Computer Networks",
+      "author": "A. Tanenbaum",
+      "price": 140.0,
+      "edition": 5
+    }
+  }
+]
