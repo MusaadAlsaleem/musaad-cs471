@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+  <meta charset="UTF-8">
+  <title>HTML5 Links</title>
+  <link rel="icon" href="{% static 'qu-icon.png' %}">
+  <link rel="stylesheet" href="{% static 'main.css' %}">
+</head>
+<body>
+  <div id="new-tab" class="link-box">
+    <a href="https://qu.edu.sa" target="_blank" rel="noopener">Go to QU website (open a new tab)</a>
+  </div>
+  <div id="same-tab" class="link-box">
+    <a href="https://qu.edu.sa" target="_self">Go to QU website (open in the same page/tab)</a>
+  </div>
+  <div id="same-tab-2" class="link-box">
+    <a href="https://qu.edu.sa">Go to QU website (open in the same page/tab)</a>
+  </div>
+</body>
+</html>

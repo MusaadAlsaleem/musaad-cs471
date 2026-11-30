@@ -1,0 +1,90 @@
+/* ===== Task 1: links ===== */
+.link-box {
+  display: block;
+  padding: 25px;
+  text-align: center;
+  font-size: 24px;
+}
+
+#new-tab { background-color: #adf2bd; }
+#same-tab { background-color: #555555; }
+#same-tab-2 { background-color: #000000; }
+
+/* link states (order matters: link, visited, hover, active) */
+#new-tab a:link { color: red; }
+#new-tab a:visited { color: purple; }
+#new-tab a:hover { color: blue; }
+#new-tab a:active { color: orange; }
+
+#same-tab a:link { color: gold; }
+#same-tab a:visited { color: #ffd27f; }
+#same-tab a:hover { color: #7fffd4; }
+#same-tab a:active { color: red; }
+
+#same-tab-2 a:link { color: white; }
+#same-tab-2 a:visited { color: #cccccc; }
+#same-tab-2 a:hover { color: yellow; }
+#same-tab-2 a:active { color: lime; }
+
+/* ===== Task 2: text formatting ===== */
+.formatting-title {
+  color: green;
+  background-color: beige;
+  padding: 10px 20px;
+}
+
+.formatting p {
+  font-family: verdana, sans-serif;
+  font-size: 20px;
+}
+
+/* ===== Task 3: listing ===== */
+.listing-title {
+  color: white;
+  background-color: cadetblue;
+  padding: 10px 20px;
+}
+
+.listing {
+  font-size: 20px;
+}
+
+/* ===== Task 4: tables ===== */
+.tables {
+  text-align: center;
+}
+
+.fruits {
+  margin: 0 auto 30px auto;
+  border: 1px solid black;
+  font-size: 20px;
+}
+
+.fruits caption {
+  font-weight: bold;
+  width: 150px;
+  margin: 0 auto;
+}
+
+.fruits th,
+.fruits td {
+  border: 1px solid black;
+  padding: 2px;
+}
+
+.camelids {
+  margin: 0 auto;
+  width: 75%;
+  border-collapse: collapse;
+  font-size: 20px;
+}
+
+.camelids th,
+.camelids td {
+  border: 1px solid black;
+  padding: 4px 10px;
+}
+
+.camelids .title-cell {
+  height: 180px;
+}
