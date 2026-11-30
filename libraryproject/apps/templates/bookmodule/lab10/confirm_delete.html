@@ -1,0 +1,13 @@
+{% extends "layouts/base.html" %}
+{% block title %}Delete book{% endblock title %}
+{% block stylesheets %}{% include "bookmodule/lab10/_style.html" %}{% endblock stylesheets %}
+
+{% block content %}
+<h2>Delete book</h2>
+<p>Are you sure you want to delete <strong>{{ book.title }}</strong> by {{ book.author }} (ID {{ book.id }})?</p>
+<form method="post">
+  {% csrf_token %}
+  <button class="btn btn-delete" type="submit"><i class="fa fa-trash"></i> Yes, delete</button>
+  <a class="btn btn-cancel" href="{% url cancel_url %}">Cancel</a>
+</form>
+{% endblock content %}

@@ -1,0 +1,13 @@
+{% extends "layouts/base.html" %}
+{% block title %}Lab 10 - Part 2 - {{ heading }}{% endblock title %}
+{% block stylesheets %}{% include "bookmodule/lab10/_style.html" %}{% endblock stylesheets %}
+
+{% block content %}
+<h2>{{ heading }}</h2>
+<form class="book-form" method="post" novalidate>
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button class="btn btn-add" type="submit"><i class="fa fa-save"></i> Save</button>
+  <a class="btn btn-cancel" href="{% url 'books.part2_listbooks' %}">Cancel</a>
+</form>
+{% endblock content %}

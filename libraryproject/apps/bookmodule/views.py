@@ -1,10 +1,11 @@
 from django.http import HttpResponse
-from django.shortcuts import render
+from django.shortcuts import get_object_or_404, redirect, render
 
 from django.db.models import Avg, Count, F, Max, Min, OuterRef, Q, Subquery, Sum
 
 from apps.usermodule.models import Book as Lab9Book, Publisher
 
+from .forms import BookForm
 from .models import Address, Book
 
 
@@ -180,3 +181,112 @@ def lab9_task6(request):
                   .annotate(books_count=Count('book', filter=condition))
                   .order_by('name'))
     return render(request, 'bookmodule/lab9/task6.html', {'publishers': publishers})
+
+
+# ---------- Lab 10 - Part 1: CRUD without Django forms ----------
+
+def _read_book_post(request):
+    """Read and validate the book fields from a submitted HTML form by hand."""
+    data = {
+        'title': request.POST.get('title', '').strip(),
+        'author': request.POST.get('author', '').strip(),
+        'price': request.POST.get('price', '').strip(),
+        'edition': request.POST.get('edition', '').strip(),
+    }
+    errors = []
+    if not data['title']:
+        errors.append('Title is required.')
+    elif len(data['title']) > 50:
+        errors.append('Title must be at most 50 characters.')
+    if not data['author']:
+        errors.append('Author is required.')
+    elif len(data['author']) > 50:
+        errors.append('Author must be at most 50 characters.')
+    try:
+        data['price'] = float(data['price'] or 0)
+        if data['price'] < 0:
+            errors.append('Price cannot be negative.')
+    except ValueError:
+        errors.append('Price must be a number.')
+    try:
+        data['edition'] = int(data['edition'] or 1)
+        if data['edition'] < 1:
+            errors.append('Edition must be at least 1.')
+    except ValueError:
+        errors.append('Edition must be a whole number.')
+    return data, errors
+
+
+def part1_listbooks(request):
+    books = Book.objects.order_by('id')
+    return render(request, 'bookmodule/lab10/part1/listbooks.html', {'books': books})
+
+
+def part1_addbook(request):
+    data, errors = {}, []
+    if request.method == 'POST':
+        data, errors = _read_book_post(request)
+        if not errors:
+            Book.objects.create(**data)
+            return redirect('books.part1_listbooks')
+    return render(request, 'bookmodule/lab10/part1/bookform.html',
+                  {'book': data, 'errors': errors, 'heading': 'Add a new book'})
+
+
+def part1_editbook(request, id):
+    book = get_object_or_404(Book, id=id)
+    errors = []
+    if request.method == 'POST':
+        data, errors = _read_book_post(request)
+        if not errors:
+            for field, value in data.items():
+                setattr(book, field, value)
+            book.save()
+            return redirect('books.part1_listbooks')
+        book = data
+    return render(request, 'bookmodule/lab10/part1/bookform.html',
+                  {'book': book, 'errors': errors, 'heading': f'Edit book #{id}'})
+
+
+def part1_deletebook(request, id):
+    book = get_object_or_404(Book, id=id)
+    if request.method == 'POST':
+        book.delete()
+        return redirect('books.part1_listbooks')
+    return render(request, 'bookmodule/lab10/confirm_delete.html',
+                  {'book': book, 'cancel_url': 'books.part1_listbooks'})
+
+
+# ---------- Lab 10 - Part 2: CRUD with Django forms ----------
+
+def part2_listbooks(request):
+    books = Book.objects.order_by('id')
+    return render(request, 'bookmodule/lab10/part2/listbooks.html', {'books': books})
+
+
+def part2_addbook(request):
+    form = BookForm(request.POST or None)
+    if request.method == 'POST' and form.is_valid():
+        form.save()
+        return redirect('books.part2_listbooks')
+    return render(request, 'bookmodule/lab10/part2/bookform.html',
+                  {'form': form, 'heading': 'Add a new book'})
+
+
+def part2_editbook(request, id):
+    book = get_object_or_404(Book, id=id)
+    form = BookForm(request.POST or None, instance=book)
+    if request.method == 'POST' and form.is_valid():
+        form.save()
+        return redirect('books.part2_listbooks')
+    return render(request, 'bookmodule/lab10/part2/bookform.html',
+                  {'form': form, 'heading': f'Edit book #{id}'})
+
+
+def part2_deletebook(request, id):
+    book = get_object_or_404(Book, id=id)
+    if request.method == 'POST':
+        book.delete()
+        return redirect('books.part2_listbooks')
+    return render(request, 'bookmodule/lab10/confirm_delete.html',
+                  {'book': book, 'cancel_url': 'books.part2_listbooks'})
