@@ -1,0 +1,13 @@
+{% extends "layouts/base.html" %}
+{% block title %}Lab 9 - Task 5: Highly rated books (rating 4 or 5) per publisher{% endblock title %}
+{% block stylesheets %}{% include "bookmodule/lab8/_table_style.html" %}{% endblock stylesheets %}
+
+{% block content %}
+<h2>Task 5: Highly rated books (rating 4 or 5) per publisher</h2>
+<table class="data">
+  <tr><th>Publisher</th><th>Highly rated books</th></tr>
+  {% for p in publishers %}
+  <tr><td>{{ p.name }}</td><td>{{ p.high_rated }}</td></tr>
+  {% endfor %}
+</table>
+{% endblock content %}

@@ -1,7 +1,9 @@
 from django.http import HttpResponse
 from django.shortcuts import render
 
-from django.db.models import Avg, Count, Max, Min, Q, Sum
+from django.db.models import Avg, Count, F, Max, Min, OuterRef, Q, Subquery, Sum
+
+from apps.usermodule.models import Book as Lab9Book, Publisher
 
 from .models import Address, Book
 
@@ -129,3 +131,52 @@ def lab8_task5(request):
 def lab8_task7(request):
     cities = Address.objects.annotate(students_count=Count('student')).order_by('city')
     return render(request, 'bookmodule/lab8/students_per_city.html', {'cities': cities})
+
+
+# ---------- Lab 9 (models in apps/usermodule/models.py) ----------
+
+def lab9_task1(request):
+    total = Lab9Book.objects.aggregate(total=Sum('quantity'))['total'] or 0
+    books = (Lab9Book.objects.select_related('publisher').prefetch_related('authors')
+             .annotate(availability=F('quantity') * 100.0 / total if total else F('quantity') * 0.0)
+             .order_by('-availability'))
+    return render(request, 'bookmodule/lab9/task1.html', {'books': books, 'total': total})
+
+
+def lab9_task2(request):
+    publishers = Publisher.objects.annotate(total_stock=Sum('book__quantity', default=0)).order_by('name')
+    return render(request, 'bookmodule/lab9/task2.html', {'publishers': publishers})
+
+
+def lab9_task3(request):
+    oldest = Lab9Book.objects.filter(publisher=OuterRef('pk')).order_by('pubdate')
+    publishers = (Publisher.objects
+                  .annotate(oldest_pubdate=Min('book__pubdate'),
+                            oldest_title=Subquery(oldest.values('title')[:1]))
+                  .order_by('name'))
+    return render(request, 'bookmodule/lab9/task3.html', {'publishers': publishers})
+
+
+def lab9_task4(request):
+    publishers = (Publisher.objects
+                  .annotate(avg_price=Avg('book__price'),
+                            min_price=Min('book__price'),
+                            max_price=Max('book__price'))
+                  .order_by('name'))
+    return render(request, 'bookmodule/lab9/task4.html', {'publishers': publishers})
+
+
+def lab9_task5(request):
+    # "highly rated" = rating of 4 or 5 (out of 5)
+    publishers = (Publisher.objects
+                  .annotate(high_rated=Count('book', filter=Q(book__rating__gte=4)))
+                  .order_by('-high_rated', 'name'))
+    return render(request, 'bookmodule/lab9/task5.html', {'publishers': publishers})
+
+
+def lab9_task6(request):
+    condition = Q(book__price__gt=50) & Q(book__quantity__lt=5) & Q(book__quantity__gte=1)
+    publishers = (Publisher.objects
+                  .annotate(books_count=Count('book', filter=condition))
+                  .order_by('name'))
+    return render(request, 'bookmodule/lab9/task6.html', {'publishers': publishers})

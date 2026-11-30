@@ -1,0 +1,13 @@
+{% extends "layouts/base.html" %}
+{% block title %}Lab 9 - Task 2: Publishers with their total book stock{% endblock title %}
+{% block stylesheets %}{% include "bookmodule/lab8/_table_style.html" %}{% endblock stylesheets %}
+
+{% block content %}
+<h2>Task 2: Publishers with their total book stock</h2>
+<table class="data">
+  <tr><th>Publisher</th><th>Location</th><th>Total stock</th></tr>
+  {% for p in publishers %}
+  <tr><td>{{ p.name }}</td><td>{{ p.location }}</td><td>{{ p.total_stock }}</td></tr>
+  {% endfor %}
+</table>
+{% endblock content %}

@@ -1,0 +1,13 @@
+{% extends "layouts/base.html" %}
+{% block title %}Lab 9 - Task 4: Average, min and max book price per publisher{% endblock title %}
+{% block stylesheets %}{% include "bookmodule/lab8/_table_style.html" %}{% endblock stylesheets %}
+
+{% block content %}
+<h2>Task 4: Average, min and max book price per publisher</h2>
+<table class="data">
+  <tr><th>Publisher</th><th>Average price</th><th>Min price</th><th>Max price</th></tr>
+  {% for p in publishers %}
+  <tr><td>{{ p.name }}</td><td>{{ p.avg_price|floatformat:2 }}</td><td>{{ p.min_price|floatformat:2 }}</td><td>{{ p.max_price|floatformat:2 }}</td></tr>
+  {% endfor %}
+</table>
+{% endblock content %}

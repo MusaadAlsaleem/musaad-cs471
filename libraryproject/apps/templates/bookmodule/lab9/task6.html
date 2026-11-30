@@ -1,0 +1,13 @@
+{% extends "layouts/base.html" %}
+{% block title %}Lab 9 - Task 6: Books per publisher with price &gt; 50 and 1 &le; quantity &lt; 5{% endblock title %}
+{% block stylesheets %}{% include "bookmodule/lab8/_table_style.html" %}{% endblock stylesheets %}
+
+{% block content %}
+<h2>Task 6: Books per publisher with price &gt; 50 and 1 &le; quantity &lt; 5</h2>
+<table class="data">
+  <tr><th>Publisher</th><th>Number of books</th></tr>
+  {% for p in publishers %}
+  <tr><td>{{ p.name }}</td><td>{{ p.books_count }}</td></tr>
+  {% endfor %}
+</table>
+{% endblock content %}

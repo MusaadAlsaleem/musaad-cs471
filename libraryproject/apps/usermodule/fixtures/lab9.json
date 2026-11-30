@@ -1,0 +1,512 @@
+[
+  {
+    "model": "usermodule.publisher",
+    "pk": 1,
+    "fields": {
+      "name": "Pearson",
+      "location": "London, UK"
+    }
+  },
+  {
+    "model": "usermodule.publisher",
+    "pk": 2,
+    "fields": {
+      "name": "O'Reilly Media",
+      "location": "Sebastopol, USA"
+    }
+  },
+  {
+    "model": "usermodule.publisher",
+    "pk": 3,
+    "fields": {
+      "name": "Addison-Wesley",
+      "location": "Boston, USA"
+    }
+  },
+  {
+    "model": "usermodule.publisher",
+    "pk": 4,
+    "fields": {
+      "name": "Manning",
+      "location": "Shelter Island, USA"
+    }
+  },
+  {
+    "model": "usermodule.publisher",
+    "pk": 5,
+    "fields": {
+      "name": "Jarir Bookstore",
+      "location": "Riyadh, KSA"
+    }
+  },
+  {
+    "model": "usermodule.author",
+    "pk": 1,
+    "fields": {
+      "name": "Martin Fowler",
+      "DOB": "1963-12-18"
+    }
+  },
+  {
+    "model": "usermodule.author",
+    "pk": 2,
+    "fields": {
+      "name": "Kent Beck",
+      "DOB": "1961-03-31"
+    }
+  },
+  {
+    "model": "usermodule.author",
+    "pk": 3,
+    "fields": {
+      "name": "Robert C. Martin",
+      "DOB": "1952-12-05"
+    }
+  },
+  {
+    "model": "usermodule.author",
+    "pk": 4,
+    "fields": {
+      "name": "Andrew Hunt",
+      "DOB": null
+    }
+  },
+  {
+    "model": "usermodule.author",
+    "pk": 5,
+    "fields": {
+      "name": "David Thomas",
+      "DOB": "1956-01-01"
+    }
+  },
+  {
+    "model": "usermodule.author",
+    "pk": 6,
+    "fields": {
+      "name": "Eric Evans",
+      "DOB": null
+    }
+  },
+  {
+    "model": "usermodule.author",
+    "pk": 7,
+    "fields": {
+      "name": "Jez Humble",
+      "DOB": "1979-06-12"
+    }
+  },
+  {
+    "model": "usermodule.author",
+    "pk": 8,
+    "fields": {
+      "name": "Paul Deitel",
+      "DOB": "1968-02-10"
+    }
+  },
+  {
+    "model": "usermodule.author",
+    "pk": 9,
+    "fields": {
+      "name": "Harvey Deitel",
+      "DOB": "1945-05-01"
+    }
+  },
+  {
+    "model": "usermodule.author",
+    "pk": 10,
+    "fields": {
+      "name": "Andriy Burkov",
+      "DOB": "1980-01-01"
+    }
+  },
+  {
+    "model": "usermodule.book",
+    "pk": 1,
+    "fields": {
+      "title": "Refactoring",
+      "price": 150.02,
+      "quantity": 25,
+      "pubdate": "1994-11-10T00:00:00Z",
+      "rating": 3,
+      "publisher": 3,
+      "authors": [
+        9
+      ]
+    }
+  },
+  {
+    "model": "usermodule.book",
+    "pk": 2,
+    "fields": {
+      "title": "Test-Driven Development",
+      "price": 108.65,
+      "quantity": 1,
+      "pubdate": "2013-12-03T00:00:00Z",
+      "rating": 5,
+      "publisher": 3,
+      "authors": [
+        7,
+        9,
+        10
+      ]
+    }
+  },
+  {
+    "model": "usermodule.book",
+    "pk": 3,
+    "fields": {
+      "title": "Clean Architecture",
+      "price": 154.34,
+      "quantity": 26,
+      "pubdate": "2015-08-07T00:00:00Z",
+      "rating": 2,
+      "publisher": 3,
+      "authors": [
+        7
+      ]
+    }
+  },
+  {
+    "model": "usermodule.book",
+    "pk": 4,
+    "fields": {
+      "title": "The Pragmatic Programmer",
+      "price": 126.16,
+      "quantity": 4,
+      "pubdate": "2007-03-16T00:00:00Z",
+      "rating": 2,
+      "publisher": 2,
+      "authors": [
+        2,
+        5
+      ]
+    }
+  },
+  {
+    "model": "usermodule.book",
+    "pk": 5,
+    "fields": {
+      "title": "Domain-Driven Design",
+      "price": 37.25,
+      "quantity": 14,
+      "pubdate": "2010-06-05T00:00:00Z",
+      "rating": 1,
+      "publisher": 5,
+      "authors": [
+        10
+      ]
+    }
+  },
+  {
+    "model": "usermodule.book",
+    "pk": 6,
+    "fields": {
+      "title": "Continuous Delivery",
+      "price": 57.54,
+      "quantity": 25,
+      "pubdate": "2004-06-19T00:00:00Z",
+      "rating": 3,
+      "publisher": 4,
+      "authors": [
+        7
+      ]
+    }
+  },
+  {
+    "model": "usermodule.book",
+    "pk": 7,
+    "fields": {
+      "title": "Internet & World Wide Web How to Program",
+      "price": 85.08,
+      "quantity": 5,
+      "pubdate": "2000-12-27T00:00:00Z",
+      "rating": 3,
+      "publisher": 3,
+      "authors": [
+        2,
+        9,
+        10
+      ]
+    }
+  },
+  {
+    "model": "usermodule.book",
+    "pk": 8,
+    "fields": {
+      "title": "C++ How to Program",
+      "price": 22.46,
+      "quantity": 15,
+      "pubdate": "2010-06-01T00:00:00Z",
+      "rating": 1,
+      "publisher": 4,
+      "authors": [
+        8
+      ]
+    }
+  },
+  {
+    "model": "usermodule.book",
+    "pk": 9,
+    "fields": {
+      "title": "Java How to Program",
+      "price": 23.73,
+      "quantity": 3,
+      "pubdate": "2021-03-06T00:00:00Z",
+      "rating": 4,
+      "publisher": 3,
+      "authors": [
+        7
+      ]
+    }
+  },
+  {
+    "model": "usermodule.book",
+    "pk": 10,
+    "fields": {
+      "title": "The Hundred-Page Machine Learning Book",
+      "price": 118.74,
+      "quantity": 19,
+      "pubdate": "1997-11-04T00:00:00Z",
+      "rating": 3,
+      "publisher": 5,
+      "authors": [
+        1
+      ]
+    }
+  },
+  {
+    "model": "usermodule.book",
+    "pk": 11,
+    "fields": {
+      "title": "Patterns of Enterprise Application Architecture",
+      "price": 54.77,
+      "quantity": 3,
+      "pubdate": "1994-05-18T00:00:00Z",
+      "rating": 4,
+      "publisher": 1,
+      "authors": [
+        4,
+        9
+      ]
+    }
+  },
+  {
+    "model": "usermodule.book",
+    "pk": 12,
+    "fields": {
+      "title": "Extreme Programming Explained",
+      "price": 125.02,
+      "quantity": 24,
+      "pubdate": "2015-05-15T00:00:00Z",
+      "rating": 3,
+      "publisher": 1,
+      "authors": [
+        7,
+        8
+      ]
+    }
+  },
+  {
+    "model": "usermodule.book",
+    "pk": 13,
+    "fields": {
+      "title": "Clean Code",
+      "price": 164.21,
+      "quantity": 20,
+      "pubdate": "1992-05-09T00:00:00Z",
+      "rating": 5,
+      "publisher": 2,
+      "authors": [
+        4
+      ]
+    }
+  },
+  {
+    "model": "usermodule.book",
+    "pk": 14,
+    "fields": {
+      "title": "Python for Everybody",
+      "price": 165.44,
+      "quantity": 15,
+      "pubdate": "1998-05-14T00:00:00Z",
+      "rating": 4,
+      "publisher": 2,
+      "authors": [
+        4
+      ]
+    }
+  },
+  {
+    "model": "usermodule.book",
+    "pk": 15,
+    "fields": {
+      "title": "Learning Django",
+      "price": 157.99,
+      "quantity": 21,
+      "pubdate": "2006-09-12T00:00:00Z",
+      "rating": 5,
+      "publisher": 5,
+      "authors": [
+        1
+      ]
+    }
+  },
+  {
+    "model": "usermodule.book",
+    "pk": 16,
+    "fields": {
+      "title": "Web Development with Node",
+      "price": 46.51,
+      "quantity": 24,
+      "pubdate": "2014-01-02T00:00:00Z",
+      "rating": 1,
+      "publisher": 1,
+      "authors": [
+        1
+      ]
+    }
+  },
+  {
+    "model": "usermodule.book",
+    "pk": 17,
+    "fields": {
+      "title": "Head First Design Patterns",
+      "price": 150.94,
+      "quantity": 16,
+      "pubdate": "1996-08-08T00:00:00Z",
+      "rating": 2,
+      "publisher": 2,
+      "authors": [
+        4
+      ]
+    }
+  },
+  {
+    "model": "usermodule.book",
+    "pk": 18,
+    "fields": {
+      "title": "Database System Concepts",
+      "price": 107.54,
+      "quantity": 4,
+      "pubdate": "2006-10-12T00:00:00Z",
+      "rating": 4,
+      "publisher": 2,
+      "authors": [
+        6
+      ]
+    }
+  },
+  {
+    "model": "usermodule.book",
+    "pk": 19,
+    "fields": {
+      "title": "Computer Networking",
+      "price": 86.24,
+      "quantity": 5,
+      "pubdate": "1990-03-06T00:00:00Z",
+      "rating": 2,
+      "publisher": 2,
+      "authors": [
+        7
+      ]
+    }
+  },
+  {
+    "model": "usermodule.book",
+    "pk": 20,
+    "fields": {
+      "title": "Operating System Concepts",
+      "price": 78.95,
+      "quantity": 12,
+      "pubdate": "2010-10-23T00:00:00Z",
+      "rating": 4,
+      "publisher": 1,
+      "authors": [
+        1,
+        6,
+        10
+      ]
+    }
+  },
+  {
+    "model": "usermodule.book",
+    "pk": 21,
+    "fields": {
+      "title": "Introduction to Algorithms",
+      "price": 178.36,
+      "quantity": 18,
+      "pubdate": "2018-04-01T00:00:00Z",
+      "rating": 4,
+      "publisher": 2,
+      "authors": [
+        3,
+        7,
+        9
+      ]
+    }
+  },
+  {
+    "model": "usermodule.book",
+    "pk": 22,
+    "fields": {
+      "title": "Artificial Intelligence: A Modern Approach",
+      "price": 168.57,
+      "quantity": 4,
+      "pubdate": "2014-02-14T00:00:00Z",
+      "rating": 5,
+      "publisher": 2,
+      "authors": [
+        1,
+        2
+      ]
+    }
+  },
+  {
+    "model": "usermodule.book",
+    "pk": 23,
+    "fields": {
+      "title": "Deep Learning",
+      "price": 172.22,
+      "quantity": 24,
+      "pubdate": "2004-02-16T00:00:00Z",
+      "rating": 4,
+      "publisher": 5,
+      "authors": [
+        4,
+        5
+      ]
+    }
+  },
+  {
+    "model": "usermodule.book",
+    "pk": 24,
+    "fields": {
+      "title": "Effective Java",
+      "price": 141.23,
+      "quantity": 7,
+      "pubdate": "2018-07-10T00:00:00Z",
+      "rating": 5,
+      "publisher": 3,
+      "authors": [
+        1
+      ]
+    }
+  },
+  {
+    "model": "usermodule.book",
+    "pk": 25,
+    "fields": {
+      "title": "JavaScript: The Good Parts",
+      "price": 63.97,
+      "quantity": 16,
+      "pubdate": "2005-07-21T00:00:00Z",
+      "rating": 3,
+      "publisher": null,
+      "authors": [
+        1,
+        2,
+        5
+      ]
+    }
+  }
+]
