@@ -1,0 +1,24 @@
+{% extends "layouts/base.html" %}
+{% block title %}Search Results{% endblock title %}
+{% block stylesheets %}
+<style>
+  .books { border-collapse: collapse; margin-top: 20px; }
+  .books th, .books td { border: 1px solid #cccccc; padding: 8px 14px; text-align: left; }
+  .books th { background-color: #17a2b8; color: white; }
+</style>
+{% endblock stylesheets %}
+
+{% block content %}
+<h2>Search results{% if keyword %} for "{{ keyword }}"{% endif %}</h2>
+{% if books %}
+<table class="books">
+  <tr><th>ID</th><th>Title</th><th>Author</th></tr>
+  {% for book in books %}
+  <tr><td>{{ book.id }}</td><td>{{ book.title }}</td><td>{{ book.author }}</td></tr>
+  {% endfor %}
+</table>
+{% else %}
+<p>No books matched your search.</p>
+{% endif %}
+<p><a href="{% url 'books.search' %}"><i class="fa fa-arrow-left" aria-hidden="true"></i> New search</a></p>
+{% endblock content %}
