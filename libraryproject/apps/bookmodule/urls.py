@@ -2,8 +2,9 @@ from django.urls import path
 from . import views
 
 urlpatterns = [
-    path('', views.index),
-    # <val1> (no type) so non-integers reach the view and get a friendly error
-    path('index2/<val1>/', views.index2),
-    path('<int:bookId>', views.viewbook),
+    path('', views.index, name="books.index"),
+    path('index2/<val1>/', views.index2, name="books.index2"),
+    path('list_books/', views.list_books, name="books.list_books"),
+    path('<int:bookId>/', views.viewbook, name="books.view_one_book"),
+    path('aboutus/', views.aboutus, name="books.aboutus"),
 ]
