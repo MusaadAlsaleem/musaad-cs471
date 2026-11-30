@@ -9,3 +9,19 @@ class Book(models.Model):
 
     def __str__(self):
         return self.title
+
+
+class Address(models.Model):
+    city = models.CharField(max_length=50)
+
+    def __str__(self):
+        return self.city
+
+
+class Student(models.Model):
+    name = models.CharField(max_length=50)
+    age = models.IntegerField()
+    address = models.ForeignKey(Address, on_delete=models.CASCADE)
+
+    def __str__(self):
+        return self.name

@@ -148,5 +148,155 @@
       "price": 140.0,
       "edition": 5
     }
+  },
+  {
+    "model": "bookmodule.book",
+    "pk": 16,
+    "fields": {
+      "title": "Quantum Computing Explained",
+      "author": "David McMahon",
+      "price": 75.0,
+      "edition": 4
+    }
+  },
+  {
+    "model": "bookmodule.book",
+    "pk": 17,
+    "fields": {
+      "title": "The Quiet American",
+      "author": "Graham Greene",
+      "price": 55.0,
+      "edition": 5
+    }
+  },
+  {
+    "model": "bookmodule.book",
+    "pk": 18,
+    "fields": {
+      "title": "Don Quixote",
+      "author": "Miguel de Cervantes",
+      "price": 88.0,
+      "edition": 7
+    }
+  },
+  {
+    "model": "bookmodule.book",
+    "pk": 19,
+    "fields": {
+      "title": "Sequential Logic Design",
+      "author": "Jacques Martin",
+      "price": 130.0,
+      "edition": 4
+    }
+  },
+  {
+    "model": "bookmodule.book",
+    "pk": 20,
+    "fields": {
+      "title": "Squid Game Art Book",
+      "author": "Quentin Lee",
+      "price": 65.0,
+      "edition": 2
+    }
+  },
+  {
+    "model": "bookmodule.address",
+    "pk": 1,
+    "fields": {
+      "city": "Buraydah"
+    }
+  },
+  {
+    "model": "bookmodule.address",
+    "pk": 2,
+    "fields": {
+      "city": "Unaizah"
+    }
+  },
+  {
+    "model": "bookmodule.address",
+    "pk": 3,
+    "fields": {
+      "city": "Riyadh"
+    }
+  },
+  {
+    "model": "bookmodule.address",
+    "pk": 4,
+    "fields": {
+      "city": "Jeddah"
+    }
+  },
+  {
+    "model": "bookmodule.student",
+    "pk": 1,
+    "fields": {
+      "name": "Ahmed",
+      "age": 20,
+      "address": 1
+    }
+  },
+  {
+    "model": "bookmodule.student",
+    "pk": 2,
+    "fields": {
+      "name": "Sara",
+      "age": 21,
+      "address": 1
+    }
+  },
+  {
+    "model": "bookmodule.student",
+    "pk": 3,
+    "fields": {
+      "name": "Khalid",
+      "age": 22,
+      "address": 1
+    }
+  },
+  {
+    "model": "bookmodule.student",
+    "pk": 4,
+    "fields": {
+      "name": "Noura",
+      "age": 19,
+      "address": 2
+    }
+  },
+  {
+    "model": "bookmodule.student",
+    "pk": 5,
+    "fields": {
+      "name": "Faisal",
+      "age": 23,
+      "address": 2
+    }
+  },
+  {
+    "model": "bookmodule.student",
+    "pk": 6,
+    "fields": {
+      "name": "Reem",
+      "age": 20,
+      "address": 3
+    }
+  },
+  {
+    "model": "bookmodule.student",
+    "pk": 7,
+    "fields": {
+      "name": "Omar",
+      "age": 24,
+      "address": 4
+    }
+  },
+  {
+    "model": "bookmodule.student",
+    "pk": 8,
+    "fields": {
+      "name": "Lama",
+      "age": 21,
+      "address": 1
+    }
   }
 ]

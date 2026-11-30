@@ -1,0 +1,15 @@
+{% extends "layouts/base.html" %}
+{% block title %}Lab 8 - Task 7{% endblock title %}
+{% block stylesheets %}{% include "bookmodule/lab8/_table_style.html" %}{% endblock stylesheets %}
+
+{% block content %}
+<h2>Task 7: Number of students in each city</h2>
+<table class="data">
+  <tr><th>City</th><th>Number of students</th></tr>
+  {% for address in cities %}
+  <tr><td>{{ address.city }}</td><td>{{ address.students_count }}</td></tr>
+  {% empty %}
+  <tr><td colspan="2">No cities found.</td></tr>
+  {% endfor %}
+</table>
+{% endblock content %}

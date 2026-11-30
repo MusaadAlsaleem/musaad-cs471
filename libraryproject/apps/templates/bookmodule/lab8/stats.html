@@ -1,0 +1,14 @@
+{% extends "layouts/base.html" %}
+{% block title %}Lab 8 - Task 5{% endblock title %}
+{% block stylesheets %}{% include "bookmodule/lab8/_table_style.html" %}{% endblock stylesheets %}
+
+{% block content %}
+<h2>Task 5: Book statistics</h2>
+<table class="data">
+  <tr><th>Number of books</th><td>{{ stats.count }}</td></tr>
+  <tr><th>Total price</th><td>{{ stats.total|floatformat:2 }}</td></tr>
+  <tr><th>Average price</th><td>{{ stats.average|floatformat:2 }}</td></tr>
+  <tr><th>Maximum price</th><td>{{ stats.maximum|floatformat:2 }}</td></tr>
+  <tr><th>Minimum price</th><td>{{ stats.minimum|floatformat:2 }}</td></tr>
+</table>
+{% endblock content %}
